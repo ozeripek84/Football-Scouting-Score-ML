@@ -127,6 +127,56 @@ def two_years(t: pd.DataFrame) -> dict:
     return out
 
 
+def _weighted_spearman(x, y, w) -> float:
+    def rank(v):
+        order = np.argsort(v, kind="stable")
+        out = np.empty(len(v))
+        out[order] = np.cumsum(w[order]) - w[order] / 2
+        return out
+
+    c = np.cov(rank(x), rank(y), aweights=w)
+    return float(c[0, 1] / np.sqrt(c[0, 0] * c[1, 1]))
+
+
+def who_is_gone(t: pd.DataFrame) -> dict:
+    """The players without a 2017/18 are no random sample. Who are they, and would the result be
+    another one if those who can be followed looked like all of them?"""
+    gone = t["status"] == "gone"
+    fate = np.select(
+        [gone, ~t["here"]], ["not in the five leagues", "there, but no regular"], "regular"
+    )
+    bands = {
+        "minutes seen": pd.cut(t["minutes"], [0, 900, 1800, 9999], right=False,
+                               labels=["300 to 900", "900 to 1800", "1800 and more"]),
+        "age": pd.cut(t["age"], [0, 23, 29, 99], right=False,
+                      labels=["under 23", "23 to 28", "29 and older"]),
+        "action score": pd.cut(metrics.within(t["action"], t["place"]), [0, 0.25, 0.5, 0.75, 1],
+                               labels=["last quarter", "third", "second", "first quarter"]),
+        "league": t["league"],
+        "all": pd.Series("all", index=t.index),
+    }  # fmt: skip
+    out = {}
+    for name, band in bands.items():
+        share = pd.crosstab(np.asarray(band), fate, normalize="index")
+        size = pd.Series(np.asarray(band)).value_counts()
+        out[name] = {str(k): {"players": int(size[k])} | r.to_dict() for k, r in share.iterrows()}
+    out["median minutes"] = t["minutes"].groupby(fate).median().to_dict()
+
+    from sklearn.linear_model import LogisticRegression
+
+    x = forecast.inputs(t, "action").join(pd.get_dummies(t["league"], dtype=float))
+    p = LogisticRegression(max_iter=1000).fit(x, t["here"]).predict_proba(x)[:, 1]
+    here = t[t["here"]]
+    w = 1 / np.clip(p[t["here"]], 0.05, None)
+    r = _ranks(here, "then_value")
+    out["can be told in advance, auc"] = metrics.auc(t["here"], p)
+    out["weighted to look like all"] = {
+        k: _weighted_spearman(r[k], r["later"], w)
+        for k in ("minutes", "age and minutes", "simple", "expected", "action")
+    }
+    return out
+
+
 CHANCES = {
     "minutes": (None, False),
     "age and minutes": (None, True),
@@ -679,6 +729,7 @@ def run(group: str, folder) -> None:
 
     step("half", lambda: half_season(t_half))
     step("years", lambda: two_years(t))
+    step("who is gone", lambda: who_is_gone(t))
     found = {}
 
     def with_chances():
