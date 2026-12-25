@@ -39,3 +39,26 @@ def test_the_controls_do_what_they_should(measured):
 def test_the_past_ends_before_the_future_begins(measured):
     d = measured["test"]["data"]
     assert d["last match known"] < d["first match predicted"]
+
+
+def test_every_table_and_chart_of_the_page_can_be_made(measured):
+    import charts
+    import readme
+
+    m = measured["test"] | {"tuning": None}
+    for name, made in readme.TABLES.items():
+        if name not in ("providers", "tuning"):  # these need the real matches
+            assert made(m).count("|") > 8, name
+    assert all(s.startswith("<svg") for s in charts.draw(m).values())
+
+
+def test_a_changed_number_is_noticed(measured):
+    import readme
+
+    page = "It is <!--=years/all/value/action:corr-->9.99<!--/-->.\n"
+    page += "<!-- table main -->\n<!-- /table -->"
+    good = readme.fill(page, measured["test"])
+    assert "9.99" not in good
+    assert readme.fill(good, measured["test"]) == good
+    wrong = good.replace("0.", "1.", 1)
+    assert wrong != good and readme.fill(wrong, measured["test"]) == good

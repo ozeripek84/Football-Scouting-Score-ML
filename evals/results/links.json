@@ -1,0 +1,25 @@
+{
+ "how": "A hundred of the linked pairs and fifty of the players without a link, drawn with Python's random.Random(20261226).sample, were read one by one: names, dates of birth, countries, clubs of both seasons, and the position, which the linking does not use.",
+ "seed": 20261226,
+ "pairs read": 100,
+ "pairs wrong": 0,
+ "wrong at most, 95%": 0.036,
+ "players without a link read": 50,
+ "of them there after all": 0,
+ "players of 2015/16": 2640,
+ "linked": 1506,
+ "gone": 1127,
+ "unsure, left out": 7,
+ "20 appearances or more": {
+  "players": 1365,
+  "linked": 1003,
+  "gone": 359,
+  "unsure, left out": 3
+ },
+ "date of birth known": 2599,
+ "linked by": {
+  "the same person in Wikidata": 1287,
+  "name and date of birth": 145,
+  "full name and club or country": 74
+ }
+}

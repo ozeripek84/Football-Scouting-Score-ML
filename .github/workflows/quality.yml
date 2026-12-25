@@ -1,0 +1,59 @@
+# Builds the scores from the providers' data and turns red if they follow a player from the first
+# half of 2015/16 to the second less well than the floor. The data stays in this repository's cache.
+name: Quality
+on:
+  push:
+    paths: ["src/**", "pyproject.toml", "uv.lock", ".github/workflows/quality.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: {group: quality, cancel-in-progress: true}
+env:
+  THREADS: 4
+  FLOOR: "0.0"
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - name: Seasons
+        uses: actions/cache@v6
+        with:
+          path: |
+            data/first
+            data/second
+            data/both_statsbomb
+            data/both_wyscout
+            data/wyscout/*.json
+            data/wikidata.json
+            data/first_names.json
+            data/links.json
+          key: seasons-${{ hashFiles('src/football_scouting_score/actions.py', 'src/football_scouting_score/sources.py', 'src/football_scouting_score/link.py', 'src/football_scouting_score/clubs.csv') }}
+      - name: Values
+        uses: actions/cache@v6
+        with:
+          path: data/scored_*
+          key: values-${{ hashFiles('src/football_scouting_score/actions.py', 'src/football_scouting_score/value.py', 'src/football_scouting_score/tuned.json') }}-quality
+          restore-keys: values-${{ hashFiles('src/football_scouting_score/actions.py', 'src/football_scouting_score/value.py', 'src/football_scouting_score/tuned.json') }}-
+      - run: uv run scout data
+      - run: cp web/model.json shipped.json
+      - run: uv run scout train
+      - name: The model in web/ is the one that this code makes
+        run: uv run python evals/same.py shipped.json web/model.json
+      - run: uv run scout gate --floor "$FLOOR"
+      - name: The gate can turn red
+        run: if uv run scout gate --floor 0.99; then exit 1; fi
+      - name: The other commands of the README
+        run: |
+          uv run scout card "N'Golo Kanté"
+          uv run scout rate examples/players.csv
+          uv run scout serve & sleep 10
+          curl -sf http://127.0.0.1:8000/health
+          one='{"place":"CM","age":24,"minutes":2700,"goals":3,"assists":4,"shots":35,"key_passes":40,"passes_done":1400,
+            "forward":180,"crosses":20,"take_ons_done":35,"tackles":50,"interceptions":45,"clearances":30,"losses":40}'
+          curl -sf http://127.0.0.1:8000/score -H "content-type: application/json" -d "$one" | tee answer.json
+          grep -q '"outside":\[\]' answer.json
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/score -H "content-type: application/json" -d "${one/24/7}")" = 422
