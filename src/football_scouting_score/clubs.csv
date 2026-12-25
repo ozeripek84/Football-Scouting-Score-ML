@@ -1,0 +1,197 @@
+provider,number,name,club
+statsbomb,243,AC Milan,Q1543
+statsbomb,28,AFC Bournemouth,Q19568
+statsbomb,129,AS Monaco,Q180305
+statsbomb,229,AS Roma,Q2739
+statsbomb,145,Angers,Q845137
+statsbomb,1,Arsenal,Q9617
+statsbomb,59,Aston Villa,Q18711
+statsbomb,228,Atalanta,Q1886
+statsbomb,215,Athletic Club,Q8687
+statsbomb,212,Atlético Madrid,Q8701
+statsbomb,172,Augsburg,Q15755
+statsbomb,217,Barcelona,Q7156
+statsbomb,2736,Bastia,Q208399
+statsbomb,904,Bayer Leverkusen,Q104761
+statsbomb,169,Bayern Munich,Q15789
+statsbomb,240,Bologna,Q1893
+statsbomb,146,Bordeaux,Q172476
+statsbomb,180,Borussia Dortmund,Q41420
+statsbomb,185,Borussia Mönchengladbach,Q101959
+statsbomb,1683,Carpi,Q610621
+statsbomb,209,Celta Vigo,Q8749
+statsbomb,33,Chelsea,Q9616
+statsbomb,231,Chievo,Q2037
+statsbomb,31,Crystal Palace,Q19467
+statsbomb,872,Darmstadt 98,Q479351
+statsbomb,322,Eibar,Q770740
+statsbomb,184,Eintracht Frankfurt,Q38245
+statsbomb,290,Empoli,Q6703
+statsbomb,214,Espanyol,Q8780
+statsbomb,29,Everton,Q5794
+statsbomb,186,FC Köln,Q104770
+statsbomb,177,FSV Mainz 05,Q105254
+statsbomb,239,Fiorentina,Q2052
+statsbomb,291,Frosinone,Q845043
+statsbomb,160,Gazélec Ajaccio,Q627334
+statsbomb,233,Genoa,Q2074
+statsbomb,216,Getafe,Q8806
+statsbomb,1049,Granada,Q8812
+statsbomb,142,Guingamp,Q459148
+statsbomb,171,Hamburger SV,Q51974
+statsbomb,178,Hannover 96,Q33748
+statsbomb,226,Hellas Verona,Q8639
+statsbomb,173,Hertha Berlin,Q102720
+statsbomb,175,Hoffenheim,Q22707
+statsbomb,189,Ingolstadt,Q170117
+statsbomb,238,Inter Milan,Q631
+statsbomb,224,Juventus,Q1422
+statsbomb,208,Las Palmas,Q11979
+statsbomb,236,Lazio,Q2609
+statsbomb,22,Leicester City,Q19481
+statsbomb,221,Levante UD,Q8823
+statsbomb,143,Lille,Q19516
+statsbomb,24,Liverpool,Q1130849
+statsbomb,165,Lorient,Q48911
+statsbomb,137,Lyon,Q704
+statsbomb,36,Manchester City,Q50602
+statsbomb,39,Manchester United,Q18656
+statsbomb,139,Montpellier,Q19513
+statsbomb,223,Málaga,Q8857
+statsbomb,144,Nantes,Q192071
+statsbomb,227,Napoli,Q2641
+statsbomb,37,Newcastle United,Q18716
+statsbomb,56,Norwich City,Q18721
+statsbomb,136,OGC Nice,Q185163
+statsbomb,147,Olympique de Marseille,Q132885
+statsbomb,2256,Palermo,Q2674
+statsbomb,131,Paris Saint-Germain,Q483020
+statsbomb,219,RC Deportivo La Coruña,Q8760
+statsbomb,360,Rayo Vallecano,Q10300
+statsbomb,218,Real Betis,Q8723
+statsbomb,220,Real Madrid,Q8682
+statsbomb,210,Real Sociedad,Q10315
+statsbomb,134,Rennes,Q19509
+statsbomb,135,Saint-Étienne,Q19521
+statsbomb,234,Sampdoria,Q1457
+statsbomb,232,Sassuolo,Q8603
+statsbomb,181,Schalke 04,Q32494
+statsbomb,213,Sevilla,Q10329
+statsbomb,25,Southampton,Q18732
+statsbomb,1041,Sporting Gijón,Q12278
+statsbomb,140,Stade Malherbe Caen,Q193377
+statsbomb,156,Stade de Reims,Q208228
+statsbomb,30,Stoke City,Q18736
+statsbomb,41,Sunderland,Q18739
+statsbomb,26,Swansea City,Q18659
+statsbomb,241,Torino,Q2768
+statsbomb,38,Tottenham Hotspur,Q18741
+statsbomb,130,Toulouse,Q19518
+statsbomb,133,Troyes,Q501693
+statsbomb,230,Udinese,Q2798
+statsbomb,207,Valencia,Q10333
+statsbomb,174,VfB Stuttgart,Q4512
+statsbomb,222,Villarreal,Q12297
+statsbomb,23,Watford,Q2714
+statsbomb,176,Werder Bremen,Q51976
+statsbomb,27,West Bromwich Albion,Q18744
+statsbomb,40,West Ham United,Q18747
+statsbomb,179,Wolfsburg,Q101859
+wyscout,1659,AFC Bournemouth,Q19568
+wyscout,3789,Amiens SC,Q866884
+wyscout,3799,Angers,Q845137
+wyscout,1609,Arsenal,Q9617
+wyscout,3172,Atalanta,Q1886
+wyscout,678,Athletic Club,Q8687
+wyscout,679,Atlético Madrid,Q8701
+wyscout,2481,Augsburg,Q15755
+wyscout,676,Barcelona,Q7156
+wyscout,2446,Bayer Leverkusen,Q104761
+wyscout,2444,Bayern München,Q15789
+wyscout,3219,Benevento,Q652516
+wyscout,3166,Bologna,Q1893
+wyscout,3772,Bordeaux,Q172476
+wyscout,2447,Borussia Dortmund,Q41420
+wyscout,2454,Borussia M'gladbach,Q101959
+wyscout,1651,Brighton & Hove Albion,Q19453
+wyscout,1646,Burnley,Q19458
+wyscout,3783,Caen,Q193377
+wyscout,3173,Cagliari,Q1900
+wyscout,692,Celta de Vigo,Q8749
+wyscout,1610,Chelsea,Q9616
+wyscout,3165,Chievo,Q2037
+wyscout,3197,Crotone,Q6690
+wyscout,1628,Crystal Palace,Q19467
+wyscout,696,Deportivo Alavés,Q223620
+wyscout,677,Deportivo La Coruña,Q8760
+wyscout,3804,Dijon,Q503317
+wyscout,701,Eibar,Q770740
+wyscout,2462,Eintracht Frankfurt,Q38245
+wyscout,691,Espanyol,Q8780
+wyscout,1623,Everton,Q5794
+wyscout,3176,Fiorentina,Q2052
+wyscout,2453,Freiburg,Q106394
+wyscout,3193,Genoa,Q2074
+wyscout,698,Getafe,Q8806
+wyscout,756,Girona,Q11945
+wyscout,3785,Guingamp,Q459148
+wyscout,2450,Hamburger SV,Q51974
+wyscout,2455,Hannover 96,Q33748
+wyscout,3194,Hellas Verona,Q8639
+wyscout,2457,Hertha BSC,Q102720
+wyscout,2482,Hoffenheim,Q22707
+wyscout,1673,Huddersfield Town,Q19473
+wyscout,3161,Internazionale,Q631
+wyscout,3159,Juventus,Q1422
+wyscout,2463,Köln,Q104770
+wyscout,714,Las Palmas,Q11979
+wyscout,3162,Lazio,Q2609
+wyscout,712,Leganés,Q856119
+wyscout,1631,Leicester City,Q19481
+wyscout,695,Levante,Q8823
+wyscout,3776,Lille,Q19516
+wyscout,1612,Liverpool,Q1130849
+wyscout,2460,Mainz 05,Q105254
+wyscout,1625,Manchester City,Q50602
+wyscout,1611,Manchester United,Q18656
+wyscout,3777,Metz,Q221525
+wyscout,3157,Milan,Q1543
+wyscout,19830,Monaco,Q180305
+wyscout,3787,Montpellier,Q19513
+wyscout,683,Málaga,Q8857
+wyscout,3770,Nantes,Q192071
+wyscout,3187,Napoli,Q2641
+wyscout,1613,Newcastle United,Q18716
+wyscout,3775,Nice,Q185163
+wyscout,3766,Olympique Lyonnais,Q704
+wyscout,3771,Olympique Marseille,Q132885
+wyscout,3767,PSG,Q483020
+wyscout,2975,RB Leipzig,Q702455
+wyscout,684,Real Betis,Q8723
+wyscout,675,Real Madrid,Q8682
+wyscout,687,Real Sociedad,Q10315
+wyscout,3774,Rennes,Q19509
+wyscout,3158,Roma,Q2739
+wyscout,3204,SPAL,Q13385
+wyscout,3782,Saint-Étienne,Q19521
+wyscout,3164,Sampdoria,Q1457
+wyscout,3315,Sassuolo,Q8603
+wyscout,2449,Schalke 04,Q32494
+wyscout,680,Sevilla,Q10329
+wyscout,1619,Southampton,Q18732
+wyscout,1639,Stoke City,Q18736
+wyscout,3779,Strasbourg,Q126334
+wyscout,2445,Stuttgart,Q4512
+wyscout,10531,Swansea City,Q18659
+wyscout,3185,Torino,Q2768
+wyscout,1624,Tottenham Hotspur,Q18741
+wyscout,3780,Toulouse,Q19518
+wyscout,3795,Troyes,Q501693
+wyscout,3163,Udinese,Q2798
+wyscout,674,Valencia,Q10333
+wyscout,682,Villarreal,Q12297
+wyscout,1644,Watford,Q2714
+wyscout,2443,Werder Bremen,Q51976
+wyscout,1627,West Bromwich Albion,Q18744
+wyscout,1633,West Ham United,Q18747
+wyscout,2451,Wolfsburg,Q101859

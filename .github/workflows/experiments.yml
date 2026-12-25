@@ -1,0 +1,56 @@
+# The experiments, on GitHub's own machines. Started by hand:
+#   gh workflow run experiments.yml -f script="evals/tune.py"
+# The data stays in the cache of this repository. It is never uploaded as a result.
+name: Experiments
+on:
+  workflow_dispatch:
+    inputs:
+      script: {description: "Script and options, such as evals/tune.py", required: true}
+      key: {description: "Part of the cache that belongs to this tuned.json (empty: raw data only)", default: ""}
+permissions:
+  contents: read
+concurrency: experiments
+env:
+  THREADS: 4
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      SCRIPT: ${{ inputs.script }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - name: Seasons
+        id: seasons
+        uses: actions/cache@v6
+        with:
+          path: |
+            data/first
+            data/second
+            data/both_statsbomb
+            data/both_wyscout
+            data/wyscout/*.json
+            data/wikidata.json
+            data/first_names.json
+            data/links.json
+          key: seasons-${{ hashFiles('src/football_scouting_score/actions.py', 'src/football_scouting_score/sources.py', 'src/football_scouting_score/link.py', 'src/football_scouting_score/clubs.csv') }}
+      - name: Values
+        uses: actions/cache@v6
+        with:
+          path: data/scored_*
+          key: values-${{ hashFiles('src/football_scouting_score/actions.py', 'src/football_scouting_score/value.py', 'src/football_scouting_score/tuned.json') }}-${{ inputs.key }}
+      - name: Download and convert
+        if: steps.seasons.outputs.cache-hit != 'true'
+        run: uv run python evals/data.py
+      - run: uv run python $SCRIPT
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: result
+          path: |
+            evals/results/
+            src/football_scouting_score/tuned.json
+            web/model.json
+          retention-days: 3

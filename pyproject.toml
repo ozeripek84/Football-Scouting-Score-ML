@@ -1,0 +1,42 @@
+[project]
+name = "football-scouting-score-ml"
+version = "0.1.0"
+description = "Does a scouting score say anything about a footballer two years later, and does it survive a transfer?"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = [
+    "fastapi",
+    "lightgbm",
+    "multimethod<2", # pandera 0.17, which socceraction asks for, breaks with 2.x
+    "numpy",
+    "pandas",
+    "pyarrow<22", # newer ones want numpy 2, socceraction wants numpy 1
+    "rapidfuzz",
+    "scikit-learn",
+    "scipy",
+    "socceraction",
+    "uvicorn",
+]
+
+[project.scripts]
+scout = "football_scouting_score.cli:main"
+
+[dependency-groups]
+dev = ["httpx", "pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/football_scouting_score"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4"]
+
+[tool.pytest.ini_options]
+pythonpath = ["evals"]
+filterwarnings = ["ignore::RuntimeWarning"] # the invented seasons have empty groups
