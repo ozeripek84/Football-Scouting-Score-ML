@@ -76,3 +76,7 @@ def main() -> None:
         print(f"first half to second half: action {action:.3f}, small score {box:.3f}")
         if action < a.floor:
             sys.exit(f"under the floor of {a.floor}")
+
+
+if __name__ == "__main__":
+    main()
