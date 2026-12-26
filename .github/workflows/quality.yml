@@ -1,5 +1,6 @@
 # Builds the scores from the providers' data and turns red if they follow a player from the first
-# half of 2015/16 to the second less well than the floor. The data stays in this repository's cache.
+# half of 2015/16 to the second less well than the floor. The data is downloaded every time and
+# kept nowhere, so a run takes about 20 minutes.
 name: Quality
 on:
   push:
@@ -19,25 +20,6 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --locked
-      - name: Seasons
-        uses: actions/cache@v6
-        with:
-          path: |
-            data/first
-            data/second
-            data/both_statsbomb
-            data/both_wyscout
-            data/wyscout/*.json
-            data/wikidata.json
-            data/first_names.json
-            data/links.json
-          key: seasons-${{ hashFiles('src/football_scouting_score/actions.py', 'src/football_scouting_score/sources.py', 'src/football_scouting_score/link.py', 'src/football_scouting_score/clubs.csv') }}
-      - name: Values
-        uses: actions/cache@v6
-        with:
-          path: data/scored_*
-          key: values-${{ hashFiles('src/football_scouting_score/actions.py', 'src/football_scouting_score/value.py', 'src/football_scouting_score/tuned.json') }}-quality
-          restore-keys: values-${{ hashFiles('src/football_scouting_score/actions.py', 'src/football_scouting_score/value.py', 'src/football_scouting_score/tuned.json') }}-
       - run: uv run scout data
       - run: cp web/model.json shipped.json
       - run: uv run scout train
