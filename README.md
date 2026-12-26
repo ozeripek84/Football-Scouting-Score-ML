@@ -21,6 +21,8 @@ look up, reach <!--=years/all/value/age and minutes:corr-->0.07 (0.01 to 0.14)<!
 - **The expensive model was not needed.** A linear model on twelve numbers of a box score did as well as the value of
   <!--=data/2015//16/actions:n-->3,639,907<!--/--> actions.
 
+**Step by step:** [walkthrough.ipynb](walkthrough.ipynb) explains the project and trains a small model on 100 matches. Read it here, or run it with `uv run --group notebook jupyter lab walkthrough.ipynb`.
+
 ![What a score of 2015/16 says about 2017/18](docs/two-years.svg)
 
 ```mermaid

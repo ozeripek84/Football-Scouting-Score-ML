@@ -23,6 +23,7 @@ scout = "football_scouting_score.cli:main"
 
 [dependency-groups]
 dev = ["httpx", "pytest", "ruff"]
+notebook = ["jupyterlab", "matplotlib"]
 
 [build-system]
 requires = ["hatchling"]
