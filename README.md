@@ -347,6 +347,10 @@ followed, a test of movers against stayers, a ceiling, six shuffles instead of o
 - Goalkeepers are left out. Defending is seen only where it touches the ball; a defender who stands well leaves no event.
 - Who left the five leagues cannot be followed. He counts as "not in the top quarter", which is not the same as "worse".
 - Injuries, pay, market value and transfer fees are not in the data and not in the score.
+- The converter (`socceraction`) leaves the position undefined for a handful of goalkeepers' saves for which the source gives no
+  place: 21 of the 3,639,907 actions of 2015/16 (2017/18 was not counted). Goalkeepers are not scored, but the numbers can move a
+  little when everything is built again. How much was not measured, nor whether it is a part of the difference under "Built
+  again" above.
 - Real people are behind these numbers. This page shows groups, not rankings of names, and the score is not made for
   decisions about anybody.
 
