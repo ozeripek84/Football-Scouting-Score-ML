@@ -22,6 +22,10 @@ learned from a quarter of the players, with 2017/18 from the Wyscout open data.
 
 Age and minutes alone, without any score, reach an AUC of <!--=chances/auc//age and minutes:corr-->0.67 (0.63 to 0.71)<!--/-->.
 
+**The range of the small score** should hold eight times in ten. Checked inside 2015/16, on players the model had not seen:
+<!--=small/all/inside:pct-->84%<!--/--> of <!--=small/all/players:n-->1,288<!--/-->, between <!--=small/CF/inside:pct-->82%<!--/--> for centre forwards and
+<!--=small/AM/inside:pct-->84%<!--/--> for attacking midfielders. The range of the full score is in the [README](../README.md#how-long-does-one-have-to-watch).
+
 **Groups.** The score is not equally good everywhere:
 
 <!-- table groups -->
