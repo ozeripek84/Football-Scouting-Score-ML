@@ -175,16 +175,19 @@ def fold_of(games, folds: int = FOLDS, seed: int = 0) -> np.ndarray:
 
 
 def score_season(
-    actions: pd.DataFrame, settings: dict | None = None, folds: int = FOLDS, shuffled: bool = False
+    actions: pd.DataFrame,
+    settings: dict | None = None,
+    folds: int = FOLDS,
+    shuffled: int | None = None,
 ) -> tuple[pd.DataFrame, dict]:
     """xg and value for every action, each match by a model that has not seen it.
-    `shuffled`: a control, the labels are dealt out at random."""
+    `shuffled`: a control, the labels are dealt out at random with this seed."""
     actions = actions.sort_values(["game", "action"]).reset_index(drop=True)
     start = time.perf_counter()
     x = state(actions)
     y_score, y_concede = labels(actions)
-    if shuffled:
-        order = np.random.default_rng(1).permutation(len(actions))
+    if shuffled is not None:
+        order = np.random.default_rng(shuffled).permutation(len(actions))
         y_score, y_concede = y_score[order], y_concede[order]
     fold = fold_of(actions["game"], folds)
     p_score, p_concede = np.zeros(len(actions)), np.zeros(len(actions))

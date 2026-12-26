@@ -94,6 +94,32 @@ def half_season(t: pd.DataFrame) -> dict:
     return out
 
 
+def lost_by_moving(here: pd.DataFrame) -> dict:
+    """How much weaker is the agreement for those who changed the club or the league? Two groups of
+    different players, so each is drawn again for itself."""
+    r = _ranks(here, "then_value")
+    way = here["way"].to_numpy()
+    groups = {
+        "other club - same club": (way != "same club", way == "same club"),
+        "other league - same club": (way == "other league", way == "same club"),
+    }
+    out = {}
+    for name, sides in groups.items():
+        a, b = (np.flatnonzero(s) for s in sides)
+
+        def measure(rows, a=a, b=b) -> dict:
+            one, two = a[rows[rows < len(a)]], b[rows[rows >= len(a)] - len(a)]
+            return {
+                k: metrics.spearman(r[k][one], r["later"][one])
+                - metrics.spearman(r[k][two], r["later"][two])
+                for k in ("age and minutes", "simple", "expected", "action")
+            }
+
+        if min(len(a), len(b)) >= 10:
+            out[name] = metrics.bootstrap(measure, len(a) + len(b), TIMES)
+    return out
+
+
 def two_years(t: pd.DataFrame) -> dict:
     here = t[t["here"]]
     out = {"all": {r: agreement(here, f"then_{r}") for r in study.RULERS}}
@@ -102,6 +128,7 @@ def two_years(t: pd.DataFrame) -> dict:
         out[way] = {r: agreement(some, f"then_{r}") for r in ("value", "xgxa", "ga", "plus_minus")}
     some = here[here["way"] != "same club"]
     out["any other club"] = {r: agreement(some, f"then_{r}") for r in ("value", "plus_minus")}
+    out["lost by moving"] = lost_by_moving(here)
     out["by position"] = {
         g: agreement(here[here["place"] == g], "then_value", False) for g in ratings.GROUPS
     }
@@ -175,6 +202,24 @@ def who_is_gone(t: pd.DataFrame) -> dict:
         for k in ("minutes", "age and minutes", "simple", "expected", "action")
     }
     return out
+
+
+def ceiling(t: pd.DataFrame, learned: dict, learned2: dict) -> dict:
+    """The correlation that chance would leave if nobody changed at all between the seasons: the
+    action value of both is seen through the noise of a limited number of matches."""
+
+    def real(numbers: dict, place: pd.Series, minutes: pd.Series) -> np.ndarray:
+        n = pd.DataFrame(numbers["value"]).T.loc[place]
+        return n["signal"].to_numpy() / (n["signal"] + n["noise"] / minutes.to_numpy()).to_numpy()
+
+    here = t[t["here"]]
+    a = real(learned, here["place"], here["minutes"])
+    b = real(learned2, here["then_place"], here["then_minutes"])
+    return {
+        "value": float(np.sqrt(a * b).mean()),
+        "real in 2015/16": float(a.mean()),
+        "real in 2017/18": float(b.mean()),
+    }
 
 
 CHANCES = {
@@ -478,9 +523,16 @@ def controls(t: pd.DataFrame, everyone: pd.DataFrame, half: pd.DataFrame, m1) ->
 
 
 def shuffled_labels(rows: pd.DataFrame) -> dict:
+    """A model that learned from noise points in a direction of its own, so one AUC may lie a bit
+    away from 0.5; the mean of several must not."""
     some = np.unique(rows["game"])[::4]
-    _, about = value.score_season(rows[rows["game"].isin(some)], {"n_estimators": 100}, 2, True)
-    return {k: about[k]["auc"] for k in ("score", "concede")}
+    rows = rows[rows["game"].isin(some)]
+    found = [value.score_season(rows, {"n_estimators": 100}, 2, seed)[1] for seed in range(6)]
+    out = {}
+    for k in ("score", "concede"):
+        auc = [f[k]["auc"] for f in found]
+        out[k] = {"value": float(np.mean(auc)), "low": min(auc), "high": max(auc)}
+    return out
 
 
 def drift(first: actions.Season, second: actions.Season) -> dict:
@@ -729,6 +781,7 @@ def run(group: str, folder) -> None:
 
     step("half", lambda: half_season(t_half))
     step("years", lambda: two_years(t))
+    step("ceiling", lambda: ceiling(t, learned, learned2))
     step("who is gone", lambda: who_is_gone(t))
     found = {}
 

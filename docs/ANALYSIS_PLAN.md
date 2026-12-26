@@ -83,3 +83,18 @@ shown". There are many comparisons on this page; only the main numbers are a tes
 
 If *action* does not beat *age and minutes*, the first line of the README says so. If it does not beat *expected*, the
 expensive model was not worth it, and that is said as well.
+
+## Changes, made after the development group was measured and before the test
+
+- **Two smaller value models were tried as well.** The smallest of the three in the plan was the best on the first half of
+  2015/16, so the best one could have been smaller still. It was: 200 trees with 8 leaves.
+- **No correction for team and league.** On the 118 players of the development group who changed the club, every correction
+  made the forecast worse, and the larger it was the worse. The score has none. A mild one is shown next to it.
+- **Who cannot be followed** is described by minutes, age, league and score, and the main result is given once more with those
+  who can be followed weighted to look like all. If the missing are not a random sample, the result could be shifted.
+- **Movers against stayers** get a difference with an interval, not only two numbers next to each other.
+- **A ceiling** is given: the correlation that chance would leave if nobody changed between the seasons.
+- **The labels are shuffled six times, not once.** A model that learned from noise points somewhere, so a single AUC (0.46 and
+  0.51 in the development run) says little.
+
+The development group's results are in `evals/results/development.json`. Nothing else was changed because of them.

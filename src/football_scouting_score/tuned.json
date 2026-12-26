@@ -1,6 +1,6 @@
 {
  "value model": {
-  "num_leaves": 15,
+  "num_leaves": 8,
   "n_estimators": 200
  },
  "context": {

@@ -33,7 +33,13 @@ def test_the_controls_do_what_they_should(measured):
     assert "rank_in_2017_18" in c["leak found"]
     assert c["leak found without it"] == {}
     # an invented season has few goals, so the limit is wide; the real numbers are on the page
-    assert np.allclose(list(measured["test"]["shuffled labels"].values()), 0.5, atol=0.12)
+    found = [d["value"] for d in measured["test"]["shuffled labels"].values()]
+    assert np.allclose(found, 0.5, atol=0.1)
+
+
+def test_the_ceiling_is_a_share(measured):
+    c = measured["test"]["ceiling"]
+    assert 0 < c["value"] < 1
 
 
 def test_the_past_ends_before_the_future_begins(measured):

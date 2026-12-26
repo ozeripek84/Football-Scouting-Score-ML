@@ -95,6 +95,19 @@ def ways_table(m: dict) -> str:
     return table(head, rows)
 
 
+def moving_table(m: dict) -> str:
+    names = {
+        "other club - same club": "Another club against the same",
+        "other league - same club": "Another league against the same club",
+    }
+    keys = ["age and minutes", "simple", "expected", "action"]
+    found = m["years"]["lost by moving"]
+    return table(
+        ["Difference in the correlation", *(SCORES[k] for k in keys)],
+        [[n, *(diff(found[k][s]) for s in keys)] for k, n in names.items() if k in found],
+    )
+
+
 RULERS = {
     "value": "Action value (built like score 3)",
     "xgxa": "Expected goals and assists",
@@ -227,7 +240,7 @@ def signal_table(m: dict) -> str:
 def range_table(m: dict) -> str:
     def cell(name: str, key: tuple, what: str, show) -> str:
         rows = {(d["minutes from"], d["minutes to"]): d for d in m["ranges"][name]}
-        return show(rows[key][what]) if key in rows else "too few"
+        return show(rows[key][what]) if key in rows and rows[key]["players"] >= 20 else "too few"
 
     two = [("two years, chance alone", "inside", pct), ("two years", "inside", pct)]
     columns = [("half a season", "inside", pct), *two]
@@ -369,6 +382,7 @@ def tuning_table(m: dict) -> str:
 TABLES = {
     "main": main_table,
     "ways": ways_table,
+    "moving": moving_table,
     "rulers": ruler_table,
     "half": half_table,
     "pull": pull_table,
