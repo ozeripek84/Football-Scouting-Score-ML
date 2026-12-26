@@ -5,7 +5,7 @@ name: Experiments
 on:
   workflow_dispatch:
     inputs:
-      script: {description: "Script and options, such as evals/tune.py", required: true}
+      script: {description: "Script and options, such as evals/tune.py; several with a semicolon between them", required: true}
       key: {description: "Part of the cache that belongs to this tuned.json (empty: raw data only)", default: ""}
 permissions:
   contents: read
@@ -44,7 +44,8 @@ jobs:
       - name: Download and convert
         if: steps.seasons.outputs.cache-hit != 'true'
         run: uv run python evals/data.py
-      - run: uv run python $SCRIPT
+      - run: |
+          echo "$SCRIPT" | tr ';' '\n' | while read -r one; do uv run python $one || exit 1; done
       - if: always()
         uses: actions/upload-artifact@v7
         with:

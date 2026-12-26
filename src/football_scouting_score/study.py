@@ -19,6 +19,7 @@ LATER = 450  # minutes in the second half of 2015/16
 TOP = 0.75  # the top quarter of his position
 RULERS = ["value", "xgxa", "ga", "minutes", "plus_minus"]
 DEVELOPMENT = 0.25  # of the players: their 2017/18 may be looked at before the test
+MILDEST = {"team": 0.25, "league": 1 / 11}  # a correction to show, should none at all be the best
 TUNED = json.loads((sources.Path(__file__).with_name("tuned.json")).read_text())
 
 
@@ -72,7 +73,7 @@ def known(m: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     p = p.join(ratings.scores(p, learned))
     p["team_strength"] = ratings.team_strength(m, p)
     p["league_strength"] = p["league"].map(TUNED["league strength"])
-    adjust = TUNED["context"]
+    adjust = TUNED["context"] if any(TUNED["context"].values()) else MILDEST
     within = p["team_strength"] - p.groupby("league")["team_strength"].transform("mean")
     p["action, context"] = (
         p["action"] - adjust["team"] * within + adjust["league"] * p["league_strength"]

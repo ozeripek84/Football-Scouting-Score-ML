@@ -1,1 +1,17 @@
-{"value model": {}, "context": {"team": 0.0, "league": 0.0}, "league strength": {"England": 0.0, "France": 0.0, "Germany": 0.0, "Italy": 0.0, "Spain": 0.0}}
+{
+ "value model": {
+  "num_leaves": 15,
+  "n_estimators": 200
+ },
+ "context": {
+  "team": 0.0,
+  "league": 0.0
+ },
+ "league strength": {
+  "England": -0.0011443442154173145,
+  "France": -0.24305375952482688,
+  "Germany": 0.19585724604212995,
+  "Italy": -0.3741708504883049,
+  "Spain": 0.42251170818641937
+ }
+}

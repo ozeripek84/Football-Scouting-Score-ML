@@ -12,6 +12,8 @@ from football_scouting_score import actions, metrics, ratings, sources, study, v
 FILE = sources.ROOT / "src" / "football_scouting_score" / "tuned.json"
 RESULT = sources.ROOT / "evals" / "results" / "tuning.json"
 CANDIDATES = {
+    "tiny": {"num_leaves": 8, "n_estimators": 100},
+    "tiny, longer": {"num_leaves": 8, "n_estimators": 200},
     "small": {"num_leaves": 15, "n_estimators": 200},
     "middle": {"num_leaves": 31, "n_estimators": 300},
     "large": {"num_leaves": 95, "n_estimators": 400, "learning_rate": 0.04},

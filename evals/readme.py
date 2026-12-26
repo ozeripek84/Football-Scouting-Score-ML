@@ -22,7 +22,7 @@ SCORES = {  # name in the results: name on the page
     "simple": "1. Simple: goals and assists",
     "expected": "2. Expected: xG and xA, pulled",
     "action": "3. Action value, pulled",
-    "action, context": "3. with a correction for team and league",
+    "action, context": "3. with a mild correction for team and league",
     "box score": "Small score of the website",
     "age, minutes and action": "Age, minutes and action value",
 }
