@@ -28,4 +28,5 @@ jobs:
           test "$(stat -c %s out/walkthrough.ipynb)" -lt 1500000
           if grep -nE '/home/|/Users/|[a-z0-9]@[a-z]' out/walkthrough.ipynb; then exit 1; fi
       - uses: actions/upload-artifact@v7
-        with: {name: walkthrough, path: out/walkthrough.ipynb, if-no-files-found: error}
+        with:
+          {name: walkthrough, path: out/walkthrough.ipynb, if-no-files-found: error, retention-days: 3}

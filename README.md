@@ -3,6 +3,18 @@
 An independent portfolio project, not a club's tool and not an employer's system or data. Not affiliated with any club,
 league or data provider. No language model is needed.
 
+## The goal
+
+**The problem.** A club gives a player a score before it buys him, and pays for what he will do later. Nobody can see from the
+score alone whether it still means something then, or whether it only describes a few good matches.
+
+**The data and the method.** Every pass, tackle and shot of five leagues in 2015/16, and of the same leagues in 2017/18 from
+another provider. Three scores and a small model are built from the first season and compared with what the same players did
+two years later, inside each position, once, after a written plan.
+
+**What I learned.** A score has to be compared with something simple first. Few minutes make any number wild, so it has to be
+pulled towards the average. And a small model can do as well as a large one.
+
 A club scores a player before it buys him. Does that score say anything about him two years later, does it survive a
 change of club or league, and how sure can one be about somebody who has hardly played?
 
@@ -21,7 +33,7 @@ look up, reach <!--=years/all/value/age and minutes:corr-->0.07 (0.01 to 0.14)<!
 - **The expensive model was not needed.** A linear model on twelve numbers of a box score did as well as the value of
   <!--=data/2015//16/actions:n-->3,639,907<!--/--> actions.
 
-**Step by step:** [walkthrough.ipynb](walkthrough.ipynb) explains the project and trains a small model on 100 matches. Read it here, or run it with `uv run --group notebook jupyter lab walkthrough.ipynb`.
+**Step by step:** [walkthrough.ipynb](walkthrough.ipynb) is a lesson from the raw events to the final exam: it explores three leagues, prepares them and trains the models one after the other. Read it here, or run it with `uv run --group notebook jupyter lab walkthrough.ipynb`.
 
 ![What a score of 2015/16 says about 2017/18](docs/two-years.svg)
 
