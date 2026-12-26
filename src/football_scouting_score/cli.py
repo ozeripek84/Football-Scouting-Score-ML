@@ -19,7 +19,7 @@ def main() -> None:
     r.add_argument("--out", default="-")
     s = do.add_parser("serve", help="the service, at http://127.0.0.1:8000/docs")
     s.add_argument("--port", type=int, default=8000)
-    g = do.add_parser("gate", help="exit 1 if the small score follows players less well than asked")
+    g = do.add_parser("gate", help="exit 1 if the score follows players less well than asked")
     g.add_argument("--floor", type=float, required=True)
     a = o.parse_args()
 
@@ -73,7 +73,10 @@ def main() -> None:
             metrics.within(here["action"], here["place"]),
             metrics.within(here["then_value"], here["place"]),
         )
-        print(f"first half to second half: action {action:.3f}, small score {box:.3f}")
+        print(
+            f"first half to second half: action {action:.3f}, "
+            f"small score {box:.3f} (which learned from these players)"
+        )
         if action < a.floor:
             sys.exit(f"under the floor of {a.floor}")
 

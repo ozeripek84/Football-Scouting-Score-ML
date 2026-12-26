@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 582" width="710" height="582" role="img" aria-label="Minutes until half of the difference between players is real" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="710" height="582" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">How long one has to watch before a number is the player and not chance</text>
+<text x="20.0" y="50.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Minutes after which half of the difference between two players is real. 2015/16. Line: 95% interval.</text>
+<line x1="244.3" y1="80.0" x2="244.3" y2="548.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<line x1="288.8" y1="80.0" x2="288.8" y2="548.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<line x1="333.2" y1="80.0" x2="333.2" y2="548.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<line x1="377.6" y1="80.0" x2="377.6" y2="548.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<line x1="422.1" y1="80.0" x2="422.1" y2="548.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<line x1="466.5" y1="80.0" x2="466.5" y2="548.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<line x1="511.0" y1="80.0" x2="511.0" y2="548.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<line x1="555.4" y1="80.0" x2="555.4" y2="548.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<line x1="599.9" y1="80.0" x2="599.9" y2="548.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="244.3" y="566.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<text x="288.8" y="566.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<text x="333.2" y="566.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">200</text>
+<text x="377.6" y="566.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">400</text>
+<text x="422.1" y="566.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">800</text>
+<text x="466.5" y="566.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1,600</text>
+<text x="511.0" y="566.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">3,200</text>
+<text x="555.4" y="566.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">6,400</text>
+<text x="599.9" y="566.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">12,800</text>
+<line x1="515.2" y1="80.0" x2="515.2" y2="548.0" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="515.2" y="74.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">a whole season</text>
+<text x="216.0" y="100.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Share of passes completed</text>
+<line x1="284.4" y1="96.0" x2="294.8" y2="96.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="289.8" cy="96.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="100.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">100</text>
+<text x="216.0" y="124.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Passes</text>
+<line x1="286.8" y1="120.0" x2="297.9" y2="120.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="292.0" cy="120.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="124.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">110</text>
+<text x="216.0" y="148.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Crosses</text>
+<line x1="301.5" y1="144.0" x2="321.4" y2="144.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="311.0" cy="144.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="148.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">140</text>
+<text x="216.0" y="172.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Passes that gain 10 m</text>
+<line x1="336.1" y1="168.0" x2="347.0" y2="168.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="341.3" cy="168.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="172.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">230</text>
+<text x="216.0" y="196.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Dribbles tried</text>
+<line x1="349.9" y1="192.0" x2="364.1" y2="192.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="356.5" cy="192.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="196.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">290</text>
+<text x="216.0" y="220.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Tackles and interceptions</text>
+<line x1="379.5" y1="216.0" x2="392.3" y2="216.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="385.7" cy="216.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="220.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">450</text>
+<text x="216.0" y="244.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Shots</text>
+<line x1="380.8" y1="240.0" x2="401.1" y2="240.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="391.1" cy="240.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="244.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">490</text>
+<text x="216.0" y="268.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Clearances</text>
+<line x1="392.6" y1="264.0" x2="406.7" y2="264.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="398.4" cy="264.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="268.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">550</text>
+<text x="216.0" y="292.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Passes before a shot</text>
+<line x1="395.9" y1="288.0" x2="413.2" y2="288.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="403.3" cy="288.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="292.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">600</text>
+<text x="216.0" y="316.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Expected goals and assists</text>
+<line x1="398.6" y1="312.0" x2="417.6" y2="312.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="408.3" cy="312.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="316.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">640</text>
+<text x="216.0" y="340.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Expected goals</text>
+<line x1="408.3" y1="336.0" x2="434.2" y2="336.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="421.4" cy="336.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="340.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">790</text>
+<text x="216.0" y="364.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Expected assists</text>
+<line x1="418.1" y1="360.0" x2="437.2" y2="360.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="426.7" cy="360.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="364.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">860</text>
+<text x="216.0" y="388.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Goals and assists</text>
+<line x1="471.8" y1="384.0" x2="504.5" y2="384.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="485.9" cy="384.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="388.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">2,160</text>
+<text x="216.0" y="412.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Action value</text>
+<line x1="482.7" y1="408.0" x2="513.0" y2="408.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="496.8" cy="408.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="412.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">2,570</text>
+<text x="216.0" y="436.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Goals</text>
+<line x1="485.8" y1="432.0" x2="518.9" y2="432.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="500.8" cy="432.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="436.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">2,730</text>
+<text x="216.0" y="460.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Share of dribbles won</text>
+<line x1="497.3" y1="456.0" x2="520.9" y2="456.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="508.2" cy="456.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="460.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">3,060</text>
+<text x="216.0" y="484.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Assists</text>
+<line x1="524.5" y1="480.0" x2="567.4" y2="480.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="545.4" cy="480.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="484.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">5,480</text>
+<text x="216.0" y="508.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Share of shots that go in</text>
+<line x1="552.0" y1="504.0" x2="594.6" y2="504.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="569.7" cy="504.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="644.0" y="508.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">8,000</text>
+<text x="216.0" y="532.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Goals minus expected goals</text>
+<line x1="600.8" y1="528.0" x2="630.0" y2="528.0" stroke="#257de0" stroke-width="2"/>
+<text x="644.0" y="532.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">27,540</text>
+</svg>

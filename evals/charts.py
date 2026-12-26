@@ -46,6 +46,7 @@ def two_years(m: dict) -> str:
         ("1. Goals and assists", "simple", BLUE),
         ("2. Expected goals and assists", "expected", BLUE),
         ("3. Value of every action", "action", BLUE),
+        ("Small score, twelve numbers", "box score", BLUE),
         ("Age, minutes and action value", "age, minutes and action", BLUE),
     ]
     left, wide, top, step = 260, 380, 92, 34

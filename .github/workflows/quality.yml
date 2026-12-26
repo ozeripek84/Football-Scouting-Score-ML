@@ -10,7 +10,7 @@ permissions:
 concurrency: {group: quality, cancel-in-progress: true}
 env:
   THREADS: 4
-  FLOOR: "0.0"
+  FLOOR: "0.30" # rank correlation of the action value, first half against second half of 2015/16
 jobs:
   gate:
     runs-on: ubuntu-24.04
@@ -48,7 +48,7 @@ jobs:
         run: if uv run scout gate --floor 0.99; then exit 1; fi
       - name: The other commands of the README
         run: |
-          uv run scout card "N'Golo Kanté"
+          uv run scout card "N'Golo Kanté" | grep -q '"position": "CM"'
           uv run scout rate examples/players.csv
           uv run scout serve & sleep 10
           curl -sf http://127.0.0.1:8000/health

@@ -14,3 +14,10 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+      - run: uv run python evals/readme.py --check
+      - name: The check notices a changed number
+        run: |
+          sed -i '0,/<!--=years\/all\/value\/players:n-->[0-9,]*/s//<!--=years\/all\/value\/players:n-->1/' README.md
+          git diff --quiet README.md && exit 1
+          if uv run python evals/readme.py --check; then exit 1; fi
+          git checkout README.md

@@ -14,7 +14,7 @@ import charts
 from football_scouting_score.sources import ROOT
 
 RESULTS = ROOT / "evals" / "results"
-PAGES = [ROOT / "README.md", ROOT / "docs" / "MODEL_CARD.md"]
+PAGES = [ROOT / "README.md", ROOT / "docs" / "RESULTS.md", ROOT / "docs" / "MODEL_CARD.md"]
 SCORES = {  # name in the results: name on the page
     "minutes": "Minutes played",
     "age and minutes": "**Age and minutes**, the bar",
@@ -181,8 +181,8 @@ def chance_table(m: dict) -> str:
         rows.append([name, corr(c[f"auc/{k}"]), diff(against) if against else "",
                      f"{c[f'brier/{k}']['value']:.3f}", f"{found['50']} of 50",
                      f"{found['100']} of 100"])  # fmt: skip
-    head = ["Known in 2016", "AUC", "Against the bar", "Brier score", "Right among the first",
-            "and the first 100"]  # fmt: skip
+    head = ["Known in 2016", "AUC", "Against the bar", "Brier score", "Got there, of the first 50",
+            "of the first 100"]  # fmt: skip
     return table(head, rows)
 
 
@@ -271,8 +271,9 @@ def gone_table(m: dict) -> str:
                  "first quarter": 3}  # fmt: skip
         for k in sorted(keys, key=lambda k: order.get(k, 0)):
             d = g[what][k]
+            k = {"third": "third quarter", "second": "second quarter"}.get(k, k)
             name = f"{what}: {k}" if what != "all" else "All"
-            rows.append([name, d["players"], *(pct(d.get(f, 0)) for f in fates)])
+            rows.append([name, f"{d['players']:,}", *(pct(d.get(f, 0)) for f in fates)])
     head = ["In 2015/16", "Players", "Not in the five leagues", "There, under 900 minutes",
             "A regular"]  # fmt: skip
     return table(head, rows)
@@ -379,6 +380,31 @@ def tuning_table(m: dict) -> str:
     return table(head, rows)
 
 
+def context_table(m: dict) -> str:
+    tried = m["tuning"]["context"]
+    leagues = sorted({c["league"] for c in tried})
+    rows = []
+    for team in sorted({c["team"] for c in tried}):
+        found = {c["league"]: c["spearman"] for c in tried if c["team"] == team}
+        rows.append([f"{pct(team)} of the team's strength", *(f"{found[g]:.2f}" for g in leagues)])
+    names = ["league: none", "league: its share of a goal", "league: twice that"]
+    return table(["Taken away", *names], rows)
+
+
+def card_table(m: dict) -> str:
+    c = m["card"]
+    low, high = c["ahead of, range"]
+    a, b = c["range"]
+    rows = [
+        ["Player", f"{c['name']}, {c['age']:.0f}, {c['position']}, {c['minutes']:,} minutes"],
+        ["Goals added per 90", f"{c['score']:.2f}, range {a:.2f} to {b:.2f}"],
+        ["Ahead of", f"{pct(c['ahead of'])} of the midfielders, range {pct(low)} to {pct(high)}"],
+        ["Stands out by", ", ".join(c["stands out"])],
+        ["Younger and like him", ", ".join(c["younger and like him"])],
+    ]  # fmt: skip
+    return table(["Card", "2015/16"], rows).replace("---:", "---")
+
+
 TABLES = {
     "main": main_table,
     "ways": ways_table,
@@ -401,6 +427,8 @@ TABLES = {
     "providers": provider_table,
     "cost": cost_table,
     "tuning": tuning_table,
+    "context": context_table,
+    "card": card_table,
 }
 SHOW = {
     "corr": corr,
@@ -409,6 +437,7 @@ SHOW = {
     "pct": pct,
     "min": minutes,
     "n": lambda v: f"{v:,.0f}",
+    "f2v": lambda d: f"{d['value']:.2f}",
     "f1": lambda v: f"{v:.1f}",
     "f2": lambda v: f"{v:.2f}",
     "f3": lambda v: f"{v:.3f}",
@@ -418,9 +447,10 @@ SHOW = {
 
 
 def value(m: dict, path: str) -> str:
-    """'years/all/value/action:corr' is one number of the results."""
+    """'years/all/value/action:corr' is one number of the results; // is a slash in a name."""
     path, how = path.rsplit(":", 1)
-    for step in path.split("//" if "//" in path else "/"):
+    for step in path.replace("//", "\0").split("/"):
+        step = step.replace("\0", "/")
         m = m[int(step)] if isinstance(m, list) else m[step]
     return SHOW[how](m)
 
@@ -437,8 +467,11 @@ def fill(page: str, m: dict) -> str:
 
 def results() -> dict:
     m = json.loads((RESULTS / "test.json").read_text())
-    for name in ("tuning", "links", "development"):
+    for name in ("tuning", "links", "card"):
         m[name if name != "links" else "audit"] = json.loads((RESULTS / f"{name}.json").read_text())
+    near = m["similar"]
+    near["nearer than"] = 1 - near["place of the five among all, two years later"]["value"]
+    near["himself nearer than"] = 1 - near["place of the player himself"]["value"]
     return m
 
 

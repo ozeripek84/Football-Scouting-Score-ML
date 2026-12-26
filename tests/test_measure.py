@@ -53,7 +53,7 @@ def test_every_table_and_chart_of_the_page_can_be_made(measured):
 
     m = measured["test"] | {"tuning": None}
     for name, made in readme.TABLES.items():
-        if name not in ("providers", "tuning"):  # these need the real matches
+        if name not in ("providers", "tuning", "context", "card"):  # these need the real matches
             assert made(m).count("|") > 8, name
     assert all(s.startswith("<svg") for s in charts.draw(m).values())
 

@@ -1,0 +1,13 @@
+{
+ "name": "N'Golo Kanté",
+ "season": "2015/16",
+ "position": "CM",
+ "age": 25.3,
+ "minutes": 3243,
+ "score": 0.176,
+ "range": [0.145, 0.207],
+ "ahead of": 0.79,
+ "ahead of, range": [0.55, 0.89],
+ "stands out": {"tackles and interceptions": 1.0, "clearances": 0.81, "dribbles": 0.77},
+ "younger and like him": ["Nemanja Radoja (23)", "Kevin Stewart (23)", "Francis Joseph Coquelin (25)", "Tiemoué Bakayoko (22)", "Dávid Ivan (21)"]
+}
