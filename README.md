@@ -298,6 +298,11 @@ The experiments ran on GitHub Actions (`experiments.yml`): `evals/data.py`, `eva
 development group and once for the test, `evals/readme.py`. CI turns red when a number on this page is not the measured one.
 `quality.yml` builds the scores again from the providers' data and turns red under a floor.
 
+**Built again** from the download on another machine, the main number was <!--=rebuilt/main numbers/action:f3-->0.379<!--/--> instead of
+<!--=years/all/value/action/value:f3-->0.378<!--/-->. Of <!--=rebuilt/numbers in the README:n-->628<!--/--> numbers on this page
+<!--=rebuilt/of them different:n-->37<!--/--> came out differently, nearly all by one in the last digit. The last digits depend on the processor: one
+build even counted one action less out of 3.6 million.
+
 ## Decisions, and what did not work
 
 - **The bar is age and minutes, not zero.** A score that only beats chance is no reason to pay for it.

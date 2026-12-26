@@ -1,5 +1,6 @@
 """The product: training, card, small score, service, and the same numbers in JavaScript."""
 
+import copy
 import json
 import shutil
 import subprocess
@@ -7,6 +8,7 @@ import subprocess
 import numpy as np
 import pandas as pd
 import pytest
+import same
 from fastapi.testclient import TestClient
 
 from football_scouting_score import boxscore, forecast, product, ratings, service, sources
@@ -80,6 +82,16 @@ def test_few_minutes_give_a_wide_range_and_a_score_near_the_average(model):
     a, b = boxscore.predict(ours, one), boxscore.predict(ours, many)
     assert a["high"] - a["low"] > b["high"] - b["low"]
     assert all(a["trust"][n] <= b["trust"][n] for n in a["trust"])
+
+
+def test_another_model_is_noticed(model):
+    ours, _ = model
+    assert same.apart(ours, ours, 200).max() == 0
+    other = copy.deepcopy(ours)
+    for place in other["places"].values():
+        for n in place["numbers"].values():
+            n["signal"] *= 0.3
+    assert np.quantile(same.apart(ours, other, 1000), 0.95) > same.LIMIT
 
 
 def test_the_file_holds_no_players(model):

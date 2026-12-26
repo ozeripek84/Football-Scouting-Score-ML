@@ -1,0 +1,15 @@
+{
+ "why": "The whole test built again from the download on another machine (run 51882826389), after the test, to see how much of a number depends on the machine. Nothing was chosen with it. The published numbers are those of the first run.",
+ "main numbers": {
+  "action": 0.3786,
+  "expected": 0.3106,
+  "age and minutes": 0.0725,
+  "action - age and minutes": 0.3061,
+  "action - expected": 0.0680
+ },
+ "numbers in the README": 628,
+ "of them different": 37,
+ "small model, 95 of 100 within": 0.0078,
+ "small model, largest": 0.0184,
+ "small model in a third build, largest": 0.0642
+}

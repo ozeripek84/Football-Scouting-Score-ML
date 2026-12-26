@@ -467,7 +467,7 @@ def fill(page: str, m: dict) -> str:
 
 def results() -> dict:
     m = json.loads((RESULTS / "test.json").read_text())
-    for name in ("tuning", "links", "card", "small"):
+    for name in ("tuning", "links", "card", "small", "rebuilt"):
         m[name if name != "links" else "audit"] = json.loads((RESULTS / f"{name}.json").read_text())
     near = m["similar"]
     near["nearer than"] = 1 - near["place of the five among all, two years later"]["value"]
